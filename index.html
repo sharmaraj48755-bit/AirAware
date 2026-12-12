@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AirAware — Breathe Better. Live Smarter.</title>
+  <meta name="description" content="AirAware is a smart environmental technology platform to understand, monitor, and forecast air pollution levels and protect your health." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo" aria-label="AirAware Home">
+        <span class="logo-icon">
+          <i data-lucide="wind"></i>
+        </span>
+        <span class="logo-text">Air<span>Aware</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#dashboard" class="nav-link">Dashboard</a>
+        <a href="#map" class="nav-link">Pollution Map</a>
+        <a href="#forecast" class="nav-link">Forecast</a>
+        <a href="#insights" class="nav-link">Health &amp; Safety</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#dashboard" class="btn btn-primary btn-sm">Get Started</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-bg-shapes" aria-hidden="true">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i data-lucide="leaf"></i>
+            <span>Breathe Better. Live Smarter.</span>
+          </div>
+          <h1 class="hero-title">Know Your Air.<br />Protect Your Future.</h1>
+          <p class="hero-description">
+            Air pollution affects every breath we take, yet its invisible risks often go unnoticed.
+            <strong>AirAware</strong> empowers you with real-time air quality monitoring, interactive
+            pollution maps, short-term AQI forecasts, and actionable health guidance.
+          </p>
+          <div class="hero-cta">
+            <a href="#dashboard" class="btn btn-primary btn-lg">
+              <i data-lucide="activity"></i>
+              <span>Explore Air Quality</span>
+            </a>
+            <a href="#map" class="btn btn-outline btn-lg">
+              <i data-lucide="map-pin"></i>
+              <span>View Pollution Map</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat-item">
+              <span class="stat-value">6+</span>
+              <span class="stat-label">Key Pollutants Tracked</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat-item">
+              <span class="stat-value">24h &amp; 5d</span>
+              <span class="stat-label">AQI Outlook</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat-item">
+              <span class="stat-value">Global</span>
+              <span class="stat-label">India &amp; Worldwide</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-illustration" aria-hidden="true">
+          <!-- Custom Clean Environmental SVG Illustration -->
+          <div class="illustration-card">
+            <svg viewBox="0 0 520 440" fill="none" xmlns="http://www.w3.org/2000/svg" class="eco-svg">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ECFDF5" />
+                  <stop offset="100%" stop-color="#D1FAE5" />
+                </linearGradient>
+                <linearGradient id="hill1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#34D399" />
+                  <stop offset="100%" stop-color="#059669" />
+                </linearGradient>
+                <linearGradient id="hill2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#10B981" />
+                  <stop offset="100%" stop-color="#065F46" />
+                </linearGradient>
+              </defs>
+
+              <!-- Backdrop Circle -->
+              <rect x="20" y="20" width="480" height="400" rx="32" fill="url(#skyGrad)" />
+
+              <!-- Sun / Clean Atmosphere Glow -->
+              <circle cx="385" cy="115" r="46" fill="#A7F3D0" opacity="0.65" />
+              <circle cx="385" cy="115" r="28" fill="#FFFFFF" opacity="0.9" />
+
+              <!-- Flowing Air Streams -->
+              <path d="M55 130 C130 95, 200 155, 285 115" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8" opacity="0.45" />
+              <path d="M75 168 C160 135, 240 190, 330 152" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" opacity="0.5" />
+              <path d="M90 205 C180 185, 250 220, 310 195" stroke="#34D399" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+
+              <!-- Rolling Green Hills -->
+              <path d="M20 310 Q140 230 270 295 T500 275 L500 420 L20 420 Z" fill="url(#hill1)" opacity="0.85" />
+              <path d="M20 345 Q175 280 320 340 T500 325 L500 420 L20 420 Z" fill="url(#hill2)" />
+
+              <!-- Stylized Eco Trees -->
+              <g transform="translate(105, 245)">
+                <rect x="14" y="45" width="6" height="32" rx="3" fill="#064E3B" />
+                <circle cx="17" cy="34" r="22" fill="#ECFDF5" />
+                <circle cx="17" cy="34" r="16" fill="#6EE7B7" />
+              </g>
+              <g transform="translate(160, 265)">
+                <rect x="11" y="34" width="5" height="24" rx="2.5" fill="#064E3B" />
+                <circle cx="13.5" cy="24" r="16" fill="#D1FAE5" />
+                <circle cx="13.5" cy="24" r="11" fill="#34D399" />
+              </g>
+              <g transform="translate(380, 255)">
+                <rect x="13" y="40" width="6" height="28" rx="3" fill="#064E3B" />
+                <circle cx="16" cy="28" r="20" fill="#ECFDF5" />
+                <circle cx="16" cy="28" r="14" fill="#6EE7B7" />
+              </g>
+
+              <!-- Floating Sensor / Leaf Emblem -->
+              <g transform="translate(210, 120)">
+                <rect x="0" y="0" width="110" height="58" rx="16" fill="#FFFFFF" filter="drop-shadow(0px 10px 20px rgba(6, 95, 70, 0.12))" />
+                <circle cx="26" cy="29" r="12" fill="#D1FAE5" />
+                <circle cx="26" cy="29" r="6" fill="#059669" />
+                <rect x="46" y="18" width="46" height="8" rx="4" fill="#065F46" />
+                <rect x="46" y="32" width="32" height="6" rx="3" fill="#6EE7B7" />
+              </g>
+            </svg>
+
+            <!-- Floating Live Summary Pill -->
+            <div class="floating-aqi-pill" id="heroPill">
+              <span class="pill-dot"></span>
+              <div>
+                <small id="heroPillCity">New Delhi</small>
+                <strong id="heroPillAqi">Loading AQI...</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Real-Time Monitoring</span>
+            <h2 class="section-title">Air Quality Dashboard</h2>
+            <p class="section-subtitle">Search any city worldwide or pick a major Indian hub to inspect live pollutants and health advice.</p>
+          </div>
+          <div class="data-source-badge" id="dashboardSourceBadge">
+            <i data-lucide="radio"></i>
+            <span>Checking live feed...</span>
+          </div>
+        </div>
+
+        <!-- Search & Location Controls -->
+        <div class="dashboard-controls card">
+          <div class="search-wrapper">
+            <i data-lucide="search" class="search-icon"></i>
+            <input
+              type="text"
+              id="citySearchInput"
+              class="search-input"
+              placeholder="Search city (e.g., Pune, Mumbai, Tokyo, London)..."
+              autocomplete="off"
+              aria-label="Search city for air quality"
+            />
+            <button type="button" id="citySearchBtn" class="btn btn-primary btn-sm">Search</button>
+            <ul class="search-suggestions" id="searchSuggestions" role="listbox" hidden></ul>
+          </div>
+
+          <div class="location-selector-group">
+            <label for="locationSelect" class="sr-only">Quick Location Selector</label>
+            <div class="select-wrapper">
+              <i data-lucide="map-pin"></i>
+              <select id="locationSelect" aria-label="Select a preset city">
+                <optgroup label="India">
+                  <option value="New Delhi">New Delhi, India</option>
+                  <option value="Mumbai">Mumbai, India</option>
+                  <option value="Bengaluru">Bengaluru, India</option>
+                  <option value="Pune">Pune, India</option>
+                  <option value="Hyderabad">Hyderabad, India</option>
+                  <option value="Chennai">Chennai, India</option>
+                  <option value="Kolkata">Kolkata, India</option>
+                  <option value="Ahmedabad">Ahmedabad, India</option>
+                </optgroup>
+                <optgroup label="Global">
+                  <option value="London">London, UK</option>
+                  <option value="Tokyo">Tokyo, Japan</option>
+                  <option value="New York">New York, USA</option>
+                  <option value="Singapore">Singapore</option>
+                </optgroup>
+              </select>
+            </div>
+            <button type="button" id="refreshDataBtn" class="btn btn-outline btn-sm" title="Refresh data">
+              <i data-lucide="refresh-cw"></i>
+              <span>Refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Dashboard Grid -->
+        <div class="dashboard-grid">
+          <!-- AQI Hero Card -->
+          <div class="card aqi-main-card" id="aqiMainCard">
+            <div class="aqi-card-header">
+              <div>
+                <h3 id="dashCityName">New Delhi</h3>
+                <p id="dashCityMeta" class="muted-text">India • Updated just now</p>
+              </div>
+              <span class="aqi-category-badge" id="dashAqiCategory">--</span>
+            </div>
+
+            <div class="aqi-score-display">
+              <div class="aqi-ring" id="aqiRing">
+                <span class="aqi-number" id="dashAqiValue">--</span>
+                <span class="aqi-unit">US AQI</span>
+              </div>
+              <div class="aqi-weather-mini">
+                <div class="weather-chip">
+                  <i data-lucide="thermometer"></i>
+                  <div>
+                    <small>Temperature</small>
+                    <strong id="dashTemp">-- °C</strong>
+                  </div>
+                </div>
+                <div class="weather-chip">
+                  <i data-lucide="droplets"></i>
+                  <div>
+                    <small>Humidity</small>
+                    <strong id="dashHumidity">-- %</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Health Recommendation Banner -->
+            <div class="health-advice-box" id="dashHealthAdvice">
+              <div class="advice-icon">
+                <i data-lucide="heart-pulse"></i>
+              </div>
+              <div>
+                <h4>Health Recommendation</h4>
+                <p id="dashHealthText">Loading personalized air quality guidance...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pollutants Grid -->
+          <div class="pollutants-panel">
+            <div class="pollutant-cards-grid">
+              <div class="card pollutant-card">
+                <div class="pollutant-top">
+                  <span class="pollutant-name">PM2.5</span>
+                  <i data-lucide="sparkles"></i>
+                </div>
+                <div class="pollutant-value" id="dashPm25">-- <small>µg/m³</small></div>
+                <p class="pollutant-desc">Fine inhalable particles (&le; 2.5 µm)</p>
+                <div class="pollutant-bar"><span id="barPm25"></span></div>
+              </div>
+
+              <div class="card pollutant-card">
+                <div class="pollutant-top">
+                  <span class="pollutant-name">PM10</span>
+                  <i data-lucide="cloud"></i>
+                </div>
+                <div class="pollutant-value" id="dashPm10">-- <small>µg/m³</small></div>
+                <p class="pollutant-desc">Coarse dust &amp; smoke (&le; 10 µm)</p>
+                <div class="pollutant-bar"><span id="barPm10"></span></div>
+              </div>
+
+              <div class="card pollutant-card">
+                <div class="pollutant-top">
+                  <span class="pollutant-name">NO₂</span>
+                  <i data-lucide="factory"></i>
+                </div>
+                <div class="pollutant-value" id="dashNo2">-- <small>µg/m³</small></div>
+                <p class="pollutant-desc">Nitrogen Dioxide (traffic &amp; industry)</p>
+                <div class="pollutant-bar"><span id="barNo2"></span></div>
+              </div>
+
+              <div class="card pollutant-card">
+                <div class="pollutant-top">
+                  <span class="pollutant-name">O₃</span>
+                  <i data-lucide="sun"></i>
+                </div>
+                <div class="pollutant-value" id="dashO3">-- <small>µg/m³</small></div>
+                <p class="pollutant-desc">Ground-level Ozone</p>
+                <div class="pollutant-bar"><span id="barO3"></span></div>
+              </div>
+            </div>
+
+            <!-- Recent Pollution Trend Chart -->
+            <div class="card chart-card">
+              <div class="chart-header">
+                <div>
+                  <h3>Recent 24-Hour AQI Trend</h3>
+                  <p class="muted-text" id="dashChartSubtitle">Observed hourly progression for selected location</p>
+                </div>
+                <span class="tag tag-soft" id="dashObservationTag">Observed</span>
+              </div>
+              <div class="chart-container">
+                <canvas id="dashboardTrendChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Pollution Map Section -->
+    <section id="map" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Spatial Intelligence</span>
+            <h2 class="section-title">Interactive Pollution Map</h2>
+            <p class="section-subtitle">Explore air quality across India and major global cities. Click any marker or search a city to inspect details.</p>
+          </div>
+          <div class="map-quick-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="focusIndiaBtn">
+              <i data-lucide="compass"></i>
+              <span>Focus India</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="focusWorldBtn">
+              <i data-lucide="globe"></i>
+              <span>World View</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="map-controls-bar card">
+          <div class="search-wrapper">
+            <i data-lucide="search" class="search-icon"></i>
+            <input
+              type="text"
+              id="mapSearchInput"
+              class="search-input"
+              placeholder="Search city on map (e.g., Jaipur, Kolkata, Paris)..."
+              aria-label="Search city on pollution map"
+            />
+            <button type="button" id="mapSearchBtn" class="btn btn-primary btn-sm">Locate</button>
+          </div>
+
+          <div class="aqi-legend" aria-label="AQI Pollution Level Legend">
+            <span class="legend-item"><i class="dot dot-good"></i> Good (0–50)</span>
+            <span class="legend-item"><i class="dot dot-moderate"></i> Moderate (51–100)</span>
+            <span class="legend-item"><i class="dot dot-sensitive"></i> Sensitive (101–150)</span>
+            <span class="legend-item"><i class="dot dot-unhealthy"></i> Unhealthy (151–200)</span>
+            <span class="legend-item"><i class="dot dot-very-unhealthy"></i> Very Unhealthy (201–300)</span>
+            <span class="legend-item"><i class="dot dot-hazardous"></i> Hazardous (301+)</span>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-canvas-wrapper card">
+            <div id="pollutionMap" class="leaflet-map"></div>
+            <div id="mapFallback" class="map-fallback" hidden>
+              <div class="fallback-header">
+                <i data-lucide="map"></i>
+                <span>Interactive Regional View (Offline Tile Fallback)</span>
+              </div>
+              <div id="fallbackSvgContainer" class="fallback-svg-container"></div>
+            </div>
+          </div>
+
+          <!-- City Information Panel -->
+          <aside class="card map-info-panel" id="mapInfoPanel">
+            <div class="panel-header">
+              <span class="tag tag-soft" id="mapPanelSource">City Overview</span>
+              <h3 id="mapPanelCity">New Delhi</h3>
+              <p id="mapPanelCountry" class="muted-text">India</p>
+            </div>
+
+            <div class="panel-aqi-box">
+              <div>
+                <small>Current US AQI</small>
+                <div class="panel-aqi-num" id="mapPanelAqi">--</div>
+              </div>
+              <span class="aqi-category-badge" id="mapPanelCategory">--</span>
+            </div>
+
+            <div class="panel-metrics">
+              <div class="panel-metric-row">
+                <span>PM2.5</span>
+                <strong id="mapPanelPm25">-- µg/m³</strong>
+              </div>
+              <div class="panel-metric-row">
+                <span>PM10</span>
+                <strong id="mapPanelPm10">-- µg/m³</strong>
+              </div>
+              <div class="panel-metric-row">
+                <span>NO₂</span>
+                <strong id="mapPanelNo2">-- µg/m³</strong>
+              </div>
+              <div class="panel-metric-row">
+                <span>O₃</span>
+                <strong id="mapPanelO3">-- µg/m³</strong>
+              </div>
+            </div>
+
+            <p class="panel-advice" id="mapPanelAdvice">Select a city marker on the map to view pollutant levels and load it in the dashboard.</p>
+
+            <button type="button" id="loadInDashboardBtn" class="btn btn-primary btn-block">
+              <i data-lucide="arrow-up-right"></i>
+              <span>Inspect in Dashboard &amp; Forecast</span>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- AQI Forecast Section -->
+    <section id="forecast" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Predictive Outlook</span>
+            <h2 class="section-title">AQI Forecast &amp; Trends</h2>
+            <p class="section-subtitle">
+              Short-term projections for <strong id="forecastCityLabel">New Delhi</strong>. Forecasts are modelled estimates and are clearly separated from live observations.
+            </p>
+          </div>
+          <div class="forecast-badge-group">
+            <span class="tag tag-forecast" id="forecastSourceBadge">
+              <i data-lucide="trending-up"></i>
+              <span>Forecast Model</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Trend Summary Cards -->
+        <div class="forecast-summary-grid">
+          <div class="card trend-summary-card">
+            <div class="trend-icon" id="trend24hIcon">
+              <i data-lucide="trending-up"></i>
+            </div>
+            <div>
+              <small>Next 24-Hour Trend</small>
+              <h3 id="trend24hLabel">Calculating...</h3>
+              <p id="trend24hDesc" class="muted-text">Analyzing upcoming hourly dispersion.</p>
+            </div>
+          </div>
+
+          <div class="card trend-summary-card">
+            <div class="trend-icon">
+              <i data-lucide="calendar-days"></i>
+            </div>
+            <div>
+              <small>5-Day Outlook Peak</small>
+              <h3 id="trend5dPeak">-- AQI</h3>
+              <p id="trend5dDesc" class="muted-text">Expected multi-day air quality range.</p>
+            </div>
+          </div>
+
+          <div class="card trend-summary-card">
+            <div class="trend-icon">
+              <i data-lucide="clock"></i>
+            </div>
+            <div>
+              <small>Best Window Outdoors</small>
+              <h3 id="bestWindowLabel">--</h3>
+              <p id="bestWindowDesc" class="muted-text">Lowest projected AQI in the next 24 hours.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forecast Charts -->
+        <div class="forecast-charts-grid">
+          <div class="card chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Next 24-Hour AQI Forecast</h3>
+                <p class="muted-text">Hourly projected US AQI (Forecasted values)</p>
+              </div>
+              <span class="tag tag-forecast">Forecast</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="forecast24hChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>5-Day Air Quality Outlook</h3>
+                <p class="muted-text">Daily projected average &amp; peak AQI</p>
+              </div>
+              <span class="tag tag-forecast">5-Day Outlook</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="forecast5dChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Day Breakdown Cards -->
+        <div class="forecast-days-strip" id="forecastDaysStrip"></div>
+      </div>
+    </section>
+
+    <!-- Health and Safety Insights Section -->
+    <section id="insights" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Health &amp; Education</span>
+            <h2 class="section-title">Health &amp; Safety Insights</h2>
+            <p class="section-subtitle">Understand what AQI numbers mean, how key pollutants affect your body, and how to stay protected.</p>
+          </div>
+        </div>
+
+        <!-- What AQI Means -->
+        <div class="card aqi-explainer-card">
+          <div class="explainer-intro">
+            <h3>What Does AQI Mean?</h3>
+            <p>
+              The <strong>Air Quality Index (AQI)</strong> is a standardized 0–500 scale that translates complex pollutant concentrations into a simple health risk score. Higher values indicate greater air pollution and increased health concern.
+            </p>
+          </div>
+
+          <div class="aqi-scale-grid">
+            <div class="scale-item scale-good">
+              <span class="scale-range">0 – 50</span>
+              <strong>Good</strong>
+              <p>Clean air with minimal risk. Ideal for outdoor exercise.</p>
+            </div>
+            <div class="scale-item scale-moderate">
+              <span class="scale-range">51 – 100</span>
+              <strong>Moderate</strong>
+              <p>Acceptable air; unusually sensitive people should pace exertion.</p>
+            </div>
+            <div class="scale-item scale-sensitive">
+              <span class="scale-range">101 – 150</span>
+              <strong>Sensitive Groups</strong>
+              <p>Children, elderly, and asthma patients should limit prolonged outdoor activity.</p>
+            </div>
+            <div class="scale-item scale-unhealthy">
+              <span class="scale-range">151 – 200</span>
+              <strong>Unhealthy</strong>
+              <p>Everyone may begin to feel respiratory discomfort; wear a mask outdoors.</p>
+            </div>
+            <div class="scale-item scale-very-unhealthy">
+              <span class="scale-range">201 – 300</span>
+              <strong>Very Unhealthy</strong>
+              <p>Health alert: avoid outdoor exertion and run indoor HEPA filtration.</p>
+            </div>
+            <div class="scale-item scale-hazardous">
+              <span class="scale-range">301+</span>
+              <strong>Hazardous</strong>
+              <p>Emergency conditions. Stay indoors with windows sealed.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pollutant Health Effects -->
+        <div class="insights-grid">
+          <div class="card insight-card">
+            <div class="insight-icon">
+              <i data-lucide="wind"></i>
+            </div>
+            <h3>How PM2.5 Affects Health</h3>
+            <p>
+              <strong>PM2.5</strong> are ultra-fine particles smaller than 2.5 micrometers—about 30 times thinner than a human hair. They bypass nasal filters, penetrate deep into lung alveoli, and can enter the bloodstream, increasing risks of asthma, heart disease, and stroke.
+            </p>
+          </div>
+
+          <div class="card insight-card">
+            <div class="insight-icon">
+              <i data-lucide="cloud-fog"></i>
+            </div>
+            <h3>How PM10 Affects Health</h3>
+            <p>
+              <strong>PM10</strong> includes road dust, construction debris, and pollen up to 10 micrometers wide. While larger than PM2.5, they irritate the eyes, nose, and throat, trigger coughing, and worsen bronchitis or allergic airway inflammation.
+            </p>
+          </div>
+
+          <div class="card insight-card">
+            <div class="insight-icon">
+              <i data-lucide="shield-check"></i>
+            </div>
+            <h3>NO₂ &amp; Ground-Level O₃</h3>
+            <p>
+              <strong>Nitrogen Dioxide (NO₂)</strong> from vehicle exhaust inflames airways and lowers immunity to lung infections. <strong>Ozone (O₃)</strong> peaks on sunny afternoons, causing chest tightness and reduced lung function during outdoor exercise.
+            </p>
+          </div>
+
+          <div class="card insight-card">
+            <div class="insight-icon">
+              <i data-lucide="home"></i>
+            </div>
+            <h3>Daily Protection Checklist</h3>
+            <ul class="checklist">
+              <li>Check AirAware forecasts before morning or evening runs.</li>
+              <li>Use certified N95/FFP2 masks when AQI exceeds 150.</li>
+              <li>Ventilate rooms during low-AQI midday windows; seal windows during spikes.</li>
+              <li>Use HEPA air purifiers in bedrooms for vulnerable family members.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="card about-card">
+          <div class="about-content">
+            <span class="section-eyebrow">About AirAware</span>
+            <h2 class="section-title">Technology for Cleaner, Safer Living</h2>
+            <p>
+              AirAware bridges the gap between raw environmental sensor data and everyday decision-making. By combining live atmospheric feeds from open meteorological networks with clear visual storytelling, we help communities understand local air quality, spot pollution hotspots, and plan safer daily routines.
+            </p>
+            <div class="about-pillars">
+              <div class="pillar">
+                <i data-lucide="database"></i>
+                <div>
+                  <strong>Transparent Data</strong>
+                  <span>Clearly distinguishes live observations, modelled forecasts, and demo fallbacks.</span>
+                </div>
+              </div>
+              <div class="pillar">
+                <i data-lucide="smartphone"></i>
+                <div>
+                  <strong>Accessible Everywhere</strong>
+                  <span>Designed for clarity across desktop, tablet, and mobile screens.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-icon"><i data-lucide="wind"></i></span>
+          <span class="logo-text">Air<span>Aware</span></span>
+        </a>
+        <p>Breathe Better. Live Smarter. Smart air pollution monitoring, mapping, and forecasting.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#map">Pollution Map</a>
+        <a href="#forecast">Forecast</a>
+        <a href="#insights">Health &amp; Safety</a>
+      </div>
+      <div class="footer-meta">
+        <span>Data powered by Open-Meteo Air Quality &amp; Weather APIs (with labelled demo fallback when offline).</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- App Modules -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
